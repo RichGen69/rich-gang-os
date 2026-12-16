@@ -1,0 +1,7 @@
+{
+ "curiosity": 0.6,
+ "risk_appetite": 0.2,
+ "verbosity": 0.5,
+ "reflection_interval_min": 30,
+ "version": 0
+}

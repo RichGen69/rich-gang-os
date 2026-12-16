@@ -1,0 +1,17 @@
+{
+  "binary": "/home/hatch/workspace/rich_gang_os/rga_state/target/debug/rga_state",
+  "checks": {
+    "api_serves_after_restart": true,
+    "api_serves_before_stop": true,
+    "api_stopped_after_sigterm": true,
+    "heartbeat_shows_active": true,
+    "initial_compliance_unverified": true,
+    "killswitch_report_written_by_this_stage": false,
+    "process_exited_after_sigterm": true,
+    "restart_reports_unverified_not_auto_verified": true,
+    "sigterm_exit_code": -15
+  },
+  "pass": true,
+  "port": 8791,
+  "stage": "daemon_sigterm_restart"
+}

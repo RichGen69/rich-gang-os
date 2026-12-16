@@ -1,0 +1,34 @@
+Compiling 3 files with Solc 0.8.24
+Solc 0.8.24 finished in 2.14s
+Compiler run successful with warnings:
+Warning (2519): This declaration shadows an existing declaration.
+   --> contracts/DannyAISweepVault.sol:584:13:
+    |
+584 |             bytes32 h = _commit(keccak256("SPEND_APPROVED"), abi.encode(recipient, amount));
+    |             ^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> contracts/DannyAISweepVault.sol:608:9:
+    |
+608 |         bytes32 h = _commit(keccak256("EXECUTE"), abi.encode(id, p.paramsHash));
+    |         ^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> contracts/DannyAISweepVault.sol:593:13:
+    |
+593 |             bytes32 h = _commit(keccak256("SWEEP_APPROVED"), abi.encode(owner, amount));
+    |             ^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> contracts/DannyAISweepVault.sol:608:9:
+    |
+608 |         bytes32 h = _commit(keccak256("EXECUTE"), abi.encode(id, p.paramsHash));
+    |         ^^^^^^^^^
+
+
+Ran 4 tests for test/KillswitchExercise.t.sol:KillswitchExerciseTest
+[PASS] testExercise_baseline_sweep_succeeds() (gas: 204322)
+[PASS] testExercise_tier1_pause_blocks_and_lift_restores() (gas: 608928)
+[PASS] testExercise_tier2_agent_halt_sticky_trap_and_lift() (gas: 1188064)
+[PASS] testExercise_tier2_expired_clearhalt_is_denied() (gas: 467662)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 89.27ms (71.23ms CPU time)
+
+Ran 1 test suite in 101.74ms (89.27ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)

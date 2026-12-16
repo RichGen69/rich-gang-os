@@ -1,0 +1,18 @@
+test_artifact_json_roundtrip (workflows.test_approval.TestApprovalGate.test_artifact_json_roundtrip) ... ok
+test_expired_denied (workflows.test_approval.TestApprovalGate.test_expired_denied) ... ok
+test_forged_signature_denied (workflows.test_approval.TestApprovalGate.test_forged_signature_denied) ... ok
+test_no_artifact_is_denied (workflows.test_approval.TestApprovalGate.test_no_artifact_is_denied) ... ok
+test_replay_is_denied (workflows.test_approval.TestApprovalGate.test_replay_is_denied) ... ok
+test_tampered_params_denied (workflows.test_approval.TestApprovalGate.test_tampered_params_denied) ... ok
+test_valid_artifact_passes_and_consumes_nonce (workflows.test_approval.TestApprovalGate.test_valid_artifact_passes_and_consumes_nonce) ... ok
+test_wrong_key_denied (workflows.test_approval.TestApprovalGate.test_wrong_key_denied) ... ok
+test_wrong_run_denied (workflows.test_approval.TestApprovalGate.test_wrong_run_denied) ... ok
+test_tamper_fails (workflows.test_approval.TestRFC8032Vectors.test_tamper_fails) ... ok
+test_vector_1_publickey (workflows.test_approval.TestRFC8032Vectors.test_vector_1_publickey) ... ok
+test_vector_1_signature (workflows.test_approval.TestRFC8032Vectors.test_vector_1_signature) ... ok
+test_vector_2 (workflows.test_approval.TestRFC8032Vectors.test_vector_2) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 7.251s
+
+OK

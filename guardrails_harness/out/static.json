@@ -1,0 +1,11 @@
+{
+  "checks": {
+    "local_only_comment_present": true,
+    "no_live_network_url_in_vault_scripts": true,
+    "no_rpc_endpoints_assignment": true,
+    "readme_states_unaudited_not_deployed": true
+  },
+  "live_targets_found": [],
+  "pass": true,
+  "stage": "static_local_only_g10"
+}

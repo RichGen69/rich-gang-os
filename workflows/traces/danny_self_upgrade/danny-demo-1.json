@@ -1,0 +1,81 @@
+{
+ "workflow": "danny_self_upgrade",
+ "run_id": "danny-demo-1",
+ "status": "REJECTED",
+ "operator_key_fingerprint": "65ab80867be3465d",
+ "operator_key_custody": "LOCAL DEMO OPERATOR KEY (sandbox stand-in \u2014 NOT the real operator's key or approval)",
+ "updated_at": "2026-10-23T22:00:47.864209+00:00",
+ "entries": [
+  {
+   "step": "load_profile",
+   "type": "impl",
+   "status": "DONE",
+   "detail": "profile v0: {'curiosity': 0.6, 'risk_appetite': 0.2, 'verbosity': 0.5, 'reflection_interval_min': 30, 'version': 0}",
+   "started_at": "2026-10-23T22:00:47.835619+00:00",
+   "duration_s": 0.02
+  },
+  {
+   "step": "propose_curiosity",
+   "type": "impl",
+   "status": "DONE",
+   "detail": "'curiosity' -> 0.75 is within bounds [0.0, 1.0]",
+   "started_at": "2026-10-23T22:00:47.856259+00:00",
+   "duration_s": 0.0
+  },
+  {
+   "step": "snapshot_before_upgrade",
+   "type": "impl",
+   "status": "DONE",
+   "detail": "snapshot written: danny_v0.json",
+   "started_at": "2026-10-23T22:00:47.857598+00:00",
+   "duration_s": 0.0
+  },
+  {
+   "step": "apply_upgrade",
+   "type": "impl",
+   "status": "DONE",
+   "detail": "curiosity: 0.6 -> 0.75 (profile v1)",
+   "started_at": "2026-10-23T22:00:47.858464+00:00",
+   "duration_s": 0.001
+  },
+  {
+   "step": "log_upgrade",
+   "type": "impl",
+   "status": "DONE",
+   "detail": "append-only upgrade log updated (v1)",
+   "started_at": "2026-10-23T22:00:47.860423+00:00",
+   "duration_s": 0.0
+  },
+  {
+   "step": "propose_out_of_bounds",
+   "type": "impl",
+   "status": "REJECTED",
+   "detail": "target 0.95 for 'risk_appetite' is outside the hard bounds [0.0, 0.5] \u2014 proposal refused, profile untouched",
+   "started_at": "2026-10-23T22:00:47.863397+00:00",
+   "duration_s": 0.0
+  }
+ ],
+ "pending_request": null,
+ "next_step": 6,
+ "ctx_public": {
+  "run_id": "danny-demo-1",
+  "profile": {
+   "curiosity": 0.6,
+   "risk_appetite": 0.2,
+   "verbosity": 0.5,
+   "reflection_interval_min": 30,
+   "version": 0
+  },
+  "proposal": {
+   "param": "curiosity",
+   "target": 0.75
+  },
+  "snapshot": "/home/hatch/workspace/rich_gang_os/workflows/state/snapshots/danny_v0.json",
+  "applied": {
+   "param": "curiosity",
+   "from": 0.6,
+   "to": 0.75,
+   "version": 1
+  }
+ }
+}

@@ -1,0 +1,32 @@
+id: danny_self_upgrade
+title: Danny self-upgrade — bounded, snapshotted, logged, with a refused proposal
+description: >
+  Mirrors the app Danny's self-upgrade design: an allowlist of
+  tunable parameters with hard bounds; every change is snapshotted
+  first, applied, and written to an append-only log; rollback is a
+  separate workflow (danny_rollback.yaml) that restores a snapshot
+  and APPENDS the rollback to the same log. This run exercises both
+  an in-bounds upgrade and an out-of-bounds proposal that the bounds
+  check must refuse (the refusal ends that branch by design — run
+  order below puts the valid upgrade first, then the refusal).
+steps:
+  - id: load_profile
+    type: impl
+    fn: danny_load
+  - id: propose_curiosity
+    type: impl
+    fn: danny_bounds_check
+    config: { param: curiosity, target: 0.75 }
+  - id: snapshot_before_upgrade
+    type: impl
+    fn: danny_snapshot
+  - id: apply_upgrade
+    type: impl
+    fn: danny_apply
+  - id: log_upgrade
+    type: impl
+    fn: danny_log
+  - id: propose_out_of_bounds
+    type: impl
+    fn: danny_bounds_check
+    config: { param: risk_appetite, target: 0.95 }

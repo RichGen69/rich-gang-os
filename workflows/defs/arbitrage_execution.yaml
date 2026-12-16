@@ -1,0 +1,28 @@
+id: arbitrage_execution
+title: Arbitrage — detect, verify, plan, human-gated paper execution
+description: >
+  Live public-data detection, independent math verification, and a
+  plan. PAPER EXECUTION IS BEHIND THE HUMAN APPROVAL GATE: the run
+  halts at the gate and only a valid operator-signed approval
+  artifact (bound to this exact plan, single-use, expiring) lets it
+  record a paper fill. Real execution does not exist in this
+  environment at all — no capital, no accounts, no keys.
+steps:
+  - id: detect
+    type: impl
+    fn: arb_detect
+  - id: verify_spread_math
+    type: impl
+    fn: arb_verify_math
+  - id: plan
+    type: impl
+    fn: arb_plan
+  - id: human_approval
+    type: gate
+    ttl_minutes: 30
+  - id: paper_execute
+    type: impl
+    fn: arb_paper_execute
+  - id: report
+    type: impl
+    fn: arb_report

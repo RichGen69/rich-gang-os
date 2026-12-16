@@ -1,0 +1,12 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running unittests src/main.rs (target/debug/deps/rga_state-402157ff2057d451)
+
+running 5 tests
+test tests::agents_classify_by_age_and_missing_file_is_unreachable ... ok
+test tests::compliance_stays_unverified_without_reports ... ok
+test tests::ed25519_verify_rejects_tampered_manifest ... ok
+test tests::compliance_verifies_only_when_both_reports_pass ... ok
+test tests::upgrade_pending_only_when_latest_differs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

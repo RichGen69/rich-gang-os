@@ -1,0 +1,38 @@
+id: vault_sweep
+title: Vault sweep on a LOCAL anvil deployment, human-gated twice
+description: >
+  Starts a throwaway anvil chain, prepares a deployment of the
+  completed DannyAISweepVault + MockERC20 (../vault artifacts), and
+  gates the deployment on human approval. After deployment and
+  seeding, reads live vault state, applies the policy gate
+  (threshold / pause / halt), and gates the sweep itself on a second
+  human approval. Every movement is local test tokens on a local
+  chain; real deployment and real funds are not reachable from here.
+steps:
+  - id: start_anvil
+    type: impl
+    fn: vault_start_anvil
+  - id: prepare_deployment
+    type: impl
+    fn: vault_deploy_local
+  - id: approve_deployment
+    type: gate
+    ttl_minutes: 30
+  - id: deploy_execute
+    type: impl
+    fn: vault_deploy_execute
+  - id: check_state
+    type: impl
+    fn: vault_check_state
+  - id: policy_gate
+    type: impl
+    fn: vault_policy_gate
+  - id: approve_sweep
+    type: gate
+    ttl_minutes: 30
+  - id: sweep_execute
+    type: impl
+    fn: vault_sweep_execute
+  - id: stop_anvil
+    type: impl
+    fn: vault_stop_anvil

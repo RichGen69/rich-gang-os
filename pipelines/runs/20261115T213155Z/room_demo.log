@@ -1,0 +1,36 @@
+[28232] 2026/11/15 21:32:29.282843 [INF] Starting nats-server
+[28232] 2026/11/15 21:32:29.285338 [INF]   Version:  2.10.22
+[28232] 2026/11/15 21:32:29.285532 [INF]   Git:      [240e9a4]
+[28232] 2026/11/15 21:32:29.285736 [INF]   Name:     NACQ7WUSUY5FXWDUZS7SLK5ZCUCDDHV6W3FTBI6UFHMS3XQRKIZR6MBV
+[28232] 2026/11/15 21:32:29.285752 [INF]   Node:     Bzs2hYUT
+[28232] 2026/11/15 21:32:29.285757 [INF]   ID:       NACQ7WUSUY5FXWDUZS7SLK5ZCUCDDHV6W3FTBI6UFHMS3XQRKIZR6MBV
+[28232] 2026/11/15 21:32:29.286949 [INF] Starting JetStream
+[28232] 2026/11/15 21:32:29.287787 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[28232] 2026/11/15 21:32:29.289689 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[28232] 2026/11/15 21:32:29.290329 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[28232] 2026/11/15 21:32:29.290516 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[28232] 2026/11/15 21:32:29.290696 [INF] 
+[28232] 2026/11/15 21:32:29.290915 [INF]          https://docs.nats.io/jetstream
+[28232] 2026/11/15 21:32:29.291065 [INF] 
+[28232] 2026/11/15 21:32:29.291208 [INF] ---------------- JETSTREAM ----------------
+[28232] 2026/11/15 21:32:29.291354 [INF]   Max Memory:      5.81 GB
+[28232] 2026/11/15 21:32:29.291591 [INF]   Max Storage:     379.53 MB
+[28232] 2026/11/15 21:32:29.291846 [INF]   Store Directory: "/tmp/room-demo-js.EiPKZe/jetstream"
+[28232] 2026/11/15 21:32:29.292011 [INF] -------------------------------------------
+[28232] 2026/11/15 21:32:29.292764 [INF] Listening for client connections on 127.0.0.1:4223
+[28232] 2026/11/15 21:32:29.293087 [INF] Server is ready
+DEMO: connecting to nats://127.0.0.1:4223
+DEMO: Room server up (12 tasks)
+DEMO OK: rogue registration refused: "NOT_REGISTERED"
+DEMO OK: greedy registration issued exactly the operator-granted set (render_ui NOT issued)
+DEMO OK: aquarius registered
+DEMO OK: heartbeats accepted, danny online
+state update on room.state.vault rejected: agent aquarius lacks capability spend_usdc (CAPABILITY_NOT_HELD)
+
+thread 'main' (28246) panicked at examples/demo.rs:151:16:
+no entry found for key
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[28232] 2026/11/15 21:32:34.989453 [INF] Initiating Shutdown...
+[28232] 2026/11/15 21:32:34.989529 [INF] Initiating JetStream Shutdown...
+[28232] 2026/11/15 21:32:34.990545 [INF] JetStream Shutdown
+[28232] 2026/11/15 21:32:34.990979 [INF] Server Exiting..

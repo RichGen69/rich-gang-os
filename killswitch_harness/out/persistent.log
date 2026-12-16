@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "agent_halt_tx_succeeded": true,
+    "anvil_rpc_up": true,
+    "daemon_serves_after_restart": true,
+    "daemon_serves_before_stop": true,
+    "daemon_stopped_after_sigterm": true,
+    "halted_after_agent_halt": true,
+    "halted_after_daemon_restart": true,
+    "halted_before_daemon_stop": true,
+    "sweep_reverts_while_halted": true,
+    "sweep_still_reverts_after_daemon_restart": true,
+    "vault_deployed": true
+  },
+  "pass": true,
+  "stage": "persistent_halt_survives_daemon_restart",
+  "usdc_test_address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "vault_test_address": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+}

@@ -1,0 +1,96 @@
+{
+ "pipeline": "rich_gang_os_main",
+ "run_id": "20261114T223624Z",
+ "finished_at": "2026-11-14T22:36:53.049199+00:00",
+ "status": "PASSED",
+ "stages": [
+  {
+   "id": "contracts_tests",
+   "title": "Expansion contracts \u2014 forge build + test (AgentEscrow, ArbitrageExecutor)",
+   "status": "PASSED",
+   "duration_s": 0.18,
+   "exit_code": 0,
+   "log": "runs/20261114T223624Z/contracts_tests.log",
+   "artifacts": {
+    "contracts/out/AgentEscrow.sol/AgentEscrow.json": "78548c044bcb92305cb282746cd17310d9c26c8da117a53ac6a536c9417dbead",
+    "contracts/out/ArbitrageExecutor.sol/ArbitrageExecutor.json": "598eee080df2ea2a1c514835738e6df78936039762d96bdc57ae8b51a934b092"
+   },
+   "note": null
+  },
+  {
+   "id": "vault_tests",
+   "title": "DannyAISweepVault \u2014 forge test (sibling build's suite)",
+   "status": "PASSED",
+   "duration_s": 0.04,
+   "exit_code": 0,
+   "log": "runs/20261114T223624Z/vault_tests.log",
+   "artifacts": {
+    "vault/out/DannyAISweepVault.sol/DannyAISweepVault.json": "60b61a90a284ae6c2026731b832bba45b1bfe2859f823c71ff5c9db179136d3c"
+   },
+   "note": null
+  },
+  {
+   "id": "room_tests",
+   "title": "The Room (Rust) \u2014 cargo test",
+   "status": "PASSED",
+   "duration_s": 5.56,
+   "exit_code": 0,
+   "log": "runs/20261114T223624Z/room_tests.log",
+   "artifacts": {},
+   "note": null
+  },
+  {
+   "id": "room_demo",
+   "title": "The Room \u2014 live demo against local nats-server (JetStream shadow log)",
+   "status": "PASSED",
+   "duration_s": 2.63,
+   "exit_code": 0,
+   "log": "runs/20261114T223624Z/room_demo.log",
+   "artifacts": {},
+   "note": null
+  },
+  {
+   "id": "voice_tests",
+   "title": "Voice stack \u2014 python unittest suite",
+   "status": "PASSED",
+   "duration_s": 0.27,
+   "exit_code": 0,
+   "log": "runs/20261114T223624Z/voice_tests.log",
+   "artifacts": {},
+   "note": null
+  },
+  {
+   "id": "d8_dateparse_tests",
+   "title": "D8 fix \u2014 crt.sh date parser tests (tools/fix_d8_dateparse)",
+   "status": "PASSED",
+   "duration_s": 0.11,
+   "exit_code": 0,
+   "log": "runs/20261114T223624Z/d8_dateparse_tests.log",
+   "artifacts": {},
+   "note": null
+  },
+  {
+   "id": "workflow_approval_tests",
+   "title": "Human-approval gate \u2014 RFC 8032 vectors + gate decision matrix",
+   "status": "PASSED",
+   "duration_s": 7.08,
+   "exit_code": 0,
+   "log": "runs/20261114T223624Z/workflow_approval_tests.log",
+   "artifacts": {},
+   "note": null
+  },
+  {
+   "id": "arbitrage_smoke",
+   "title": "Arbitrage engine \u2014 one live observation cycle (public data, PAPER)",
+   "status": "PASSED",
+   "duration_s": 12.28,
+   "exit_code": 0,
+   "log": "runs/20261114T223624Z/arbitrage_smoke.log",
+   "artifacts": {
+    "arbitrage/observations.jsonl": "0cae1a9f8101654746547a6cecd64775050b4bcef3023ea4416a7a6a2510ff43",
+    "arbitrage/smoke_report.md": "848365f9b974c4d054afc700956a8c6eac1a87b5b0c0514103a35ec495d61575"
+   },
+   "note": null
+  }
+ ]
+}

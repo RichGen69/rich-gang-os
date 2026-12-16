@@ -1,0 +1,14 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.46s
+     Running tests/approval_tests.rs (target/debug/deps/approval_tests-33c736f8f377d954)
+
+running 7 tests
+test execution_is_blocked_while_pending ... ok
+test decision_with_mismatched_params_is_rejected ... ok
+test agent_signed_decision_is_rejected_cryptographically ... ok
+test capability_grant_executes_through_the_room ... ok
+test expired_approval_is_denied ... ok
+test rejection_is_final ... ok
+test human_approval_executes_exactly_once_with_exact_params ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+

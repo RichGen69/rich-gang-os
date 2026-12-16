@@ -1,0 +1,76 @@
+{
+  "auto_clear": false,
+  "design": "rich_gang_os/rga_state/KILLSWITCH_EXERCISE_DESIGN.md",
+  "exercise": "killswitch_three_tier_local",
+  "generated_at_ms": 1793546021373,
+  "killswitch_report_written": false,
+  "notes": "Room in-memory stage uses a transport test double; the NATS stage runs the live JetStream test in the same harness run. Vault stage uses MockERC20 on a local Foundry EVM; the persistent stage uses anvil test accounts only. Daemon stages use temporary state dirs, not a production state dir.",
+  "overall_pass": true,
+  "scope": "local-only: Foundry EVM + Room in-memory transport + localhost rga_state; no real funds, no deployed contract, no live provider",
+  "stages": {
+    "daemon_tier3": {
+      "detail": {
+        "binary": "/home/hatch/workspace/rich_gang_os/rga_state/target/debug/rga_state",
+        "checks": {
+          "api_serves_after_restart": true,
+          "api_serves_before_stop": true,
+          "api_stopped_after_sigterm": true,
+          "heartbeat_shows_active": true,
+          "initial_compliance_unverified": true,
+          "killswitch_report_written_by_this_stage": false,
+          "process_exited_after_sigterm": true,
+          "restart_reports_unverified_not_auto_verified": true,
+          "sigterm_exit_code": -15
+        },
+        "pass": true,
+        "port": 8791,
+        "stage": "daemon_sigterm_restart"
+      },
+      "log": "out/daemon.log",
+      "pass": true
+    },
+    "persistent_halt_tier3": {
+      "detail": {
+        "checks": {
+          "agent_halt_tx_succeeded": true,
+          "anvil_rpc_up": true,
+          "daemon_serves_after_restart": true,
+          "daemon_serves_before_stop": true,
+          "daemon_stopped_after_sigterm": true,
+          "halted_after_agent_halt": true,
+          "halted_after_daemon_restart": true,
+          "halted_before_daemon_stop": true,
+          "sweep_reverts_while_halted": true,
+          "sweep_still_reverts_after_daemon_restart": true,
+          "vault_deployed": true
+        },
+        "pass": true,
+        "stage": "persistent_halt_survives_daemon_restart",
+        "usdc_test_address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "vault_test_address": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+      },
+      "log": "out/persistent.log",
+      "pass": true,
+      "tests": "anvil vault halted by agent key, still halted and still blocking sweeps after rga_state SIGTERM + restart"
+    },
+    "room_nats_tier3": {
+      "command": "cargo test --test jetstream_integration",
+      "log": "out/nats.log",
+      "pass": true,
+      "tests": "1 (live Room over real nats-server JetStream, halt + shadow read back; a SKIP is a fail, not a pass)"
+    },
+    "room_tier3": {
+      "command": "cargo test --test killswitch_exercise",
+      "log": "out/room.log",
+      "pass": true,
+      "tests": "3 (halt+lift, no-executor/refused, expired lift)"
+    },
+    "vault_tier1_tier2": {
+      "command": "forge test --match-contract KillswitchExerciseTest",
+      "log": "out/vault.log",
+      "pass": true,
+      "tests": "4 (baseline, tier1 pause, tier2 sticky halt/trap/lift, tier2 expiry)"
+    }
+  },
+  "temperature_c": null
+}

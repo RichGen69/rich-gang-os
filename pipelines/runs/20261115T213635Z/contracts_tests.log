@@ -1,0 +1,300 @@
+No files changed, compilation skipped
+warning[weak-prng]: weak randomness derived from a predictable on-chain value
+    ╭▸ contracts/AgentEscrow.sol:136:13
+    │
+136 │           h = keccak256(
+    │ ┏━━━━━━━━━━━━━┛
+137 │ ┃             abi.encode(chainHash, kind, keccak256(payload), block.number, block.timestamp)
+138 │ ┃         );
+    │ ┗━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/weak-prng
+
+warning[uninitialized-local]: local variable is read before being initialized
+    ╭▸ contracts/AgentEscrow.sol:228:13
+    │
+228 │             total += milestoneAmounts[i];
+    │             ━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/AgentEscrow.sol:219:13
+    │
+219 │         if (deadline <= block.timestamp) revert BadDeadline();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/AgentEscrow.sol:227:43
+    │
+227 │             if (milestoneAmounts[i] == 0) revert ZeroAmount();
+    │                                           ━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[arbitrary-send-erc20]: `transferFrom` uses an arbitrary `from`; require it to equal `msg.sender` or `address(this)`
+    ╭▸ contracts/AgentEscrow.sol:261:14
+    │
+261 │         if (!e.token.transferFrom(e.payer, address(this), e.totalAmount)) {
+    │              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/arbitrary-send-erc20
+
+warning[reentrancy-no-eth]: external call can be reentered before `_locked` is updated
+    ╭▸ contracts/AgentEscrow.sol:261:14
+    │
+261 │         if (!e.token.transferFrom(e.payer, address(this), e.totalAmount)) {
+    │              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/AgentEscrow.sol:264:9
+    │
+264 │         emit EscrowDeposited(id, e.totalAmount, h);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-no-eth]: external call can be reentered before `_locked` is updated
+    ╭▸ contracts/AgentEscrow.sol:305:14
+    │
+305 │         if (!e.token.transfer(e.payee, amount)) revert TransferFailed();
+    │              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/AgentEscrow.sol:306:9
+    │
+306 │         emit MilestoneReleased(id, idx, amount, h);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[weak-prng]: weak randomness derived from a predictable on-chain value
+    ╭▸ contracts/ArbitrageExecutor.sol:233:13
+    │
+233 │           h = keccak256(
+    │ ┏━━━━━━━━━━━━━┛
+234 │ ┃             abi.encode(chainHash, kind, keccak256(payload), block.number, block.timestamp)
+235 │ ┃         );
+    │ ┗━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/weak-prng
+
+warning[missing-events-arithmetic]: `_tradeHead` is changed without an event but is used in arithmetic
+    ╭▸ contracts/ArbitrageExecutor.sol:448:15
+    │
+448 │             ++_tradeHead;
+    │               ━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/missing-events-arithmetic
+
+warning[missing-events-arithmetic]: `rateNum` is changed without an event but is used in arithmetic
+   ╭▸ contracts/LocalTestAdapter.sol:47:9
+   │
+47 │         rateNum = num;
+   │         ━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-events-arithmetic
+
+warning[missing-events-arithmetic]: `rateDen` is changed without an event but is used in arithmetic
+   ╭▸ contracts/LocalTestAdapter.sol:48:9
+   │
+48 │         rateDen = den;
+   │         ━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-events-arithmetic
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+   ╭▸ contracts/LocalTestAdapter.sol:59:36
+   │
+59 │     function swap(address tokenIn, address tokenOut, uint256 amountIn)
+   │                                    ━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[reentrancy-no-eth]: external call can be reentered before `_locked` is updated
+    ╭▸ contracts/AgentEscrow.sol:339:29
+    │
+339 │         if (toPayee > 0 && !e.token.transfer(e.payee, toPayee)) revert TransferFailed();
+    │                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `_locked` is updated
+    ╭▸ contracts/AgentEscrow.sol:340:29
+    │
+340 │         if (toPayer > 0 && !e.token.transfer(e.payer, toPayer)) revert TransferFailed();
+    │                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/AgentEscrow.sol:341:9
+    │
+341 │         emit DisputeResolved(id, toPayee, toPayer, h);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-no-eth]: external call can be reentered before `_locked` is updated
+    ╭▸ contracts/AgentEscrow.sol:361:31
+    │
+361 │         if (remaining > 0 && !e.token.transfer(e.payer, remaining)) {
+    │                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/AgentEscrow.sol:354:13
+    │
+354 │         if (block.timestamp <= e.deadline) revert DeadlineNotReached();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/AgentEscrow.sol:364:9
+    │
+364 │         emit EscrowRefunded(id, remaining, h);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/ArbitrageExecutor.sol:246:26
+    │
+246 │         uint256 cutoff = block.timestamp > TRADE_WINDOW ? block.timestamp - TRADE_WINDOW : 0;
+    │                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/ArbitrageExecutor.sol:249:17
+    │
+249 │             if (_tradeTimes[i] > cutoff) total += _tradeAmounts[i];
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-no-eth]: external call can be reentered before `_locked` is updated
+    ╭▸ contracts/ArbitrageExecutor.sol:400:14
+    │
+400 │         if (!IERC20(tokenIn).approve(adapter, amountIn)) revert AdapterFailed();
+    │              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `_locked` is updated
+    ╭▸ contracts/ArbitrageExecutor.sol:401:13
+    │
+401 │         try IExecutorAdapter(adapter).swap(tokenIn, tokenOut, amountIn) returns (
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `_locked` is updated
+    ╭▸ contracts/ArbitrageExecutor.sol:419:14
+    │
+419 │         if (!IERC20(tokenIn).approve(adapter, 0)) revert AdapterFailed();
+    │              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/ArbitrageExecutor.sol:373:33
+    │
+373 │     ) external onlyAgentOrOwner nonReentrant whenNotBlocked returns (uint256 amountOut) {
+    │                                 ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/ArbitrageExecutor.sol:421:9
+    │
+421 │         emit TradeExecuted(tokenIn, tokenOut, venue, amountIn, amountOut, h);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/ArbitrageExecutor.sol:444:26
+    │
+444 │         uint256 cutoff = block.timestamp > TRADE_WINDOW ? block.timestamp - TRADE_WINDOW : 0;
+    │                          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ contracts/ArbitrageExecutor.sol:445:51
+    │
+445 │         while (_tradeHead < _tradeTimes.length && _tradeTimes[_tradeHead] <= cutoff) {
+    │                                                   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[environment-read-across-mutation]: `block.number` may be reused across `vm.roll`
+    ╭▸ test/ArbitrageExecutor.t.sol:500:17
+    │
+500 │         vm.roll(block.number + 7201); // past PROPOSAL_TTL_BLOCKS
+    │         ────────━━━━━━━━━━━━──────── `vm.roll` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockNumber()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+No files changed, compilation skipped
+
+Ran 13 tests for test/AgentEscrow.t.sol:AgentEscrowTest
+[PASS] testAuditChainCommitsEveryEvent() (gas: 776599)
+[PASS] testCancelUnfunded() (gas: 481031)
+[PASS] testCreateValidation() (gas: 135572)
+[PASS] testDepositGuards() (gas: 617740)
+[PASS] testDisputeLocksAndGuardianResolvesSplit() (gas: 1055352)
+[PASS] testHappyPathDepositApproveRelease() (gas: 991278)
+[PASS] testMilestoneConditionHashCommitted() (gas: 570189)
+[PASS] testOwnerCanAlsoResolve() (gas: 700761)
+[PASS] testRefundBeforeDeadlineReverts() (gas: 585529)
+[PASS] testReleaseWithoutApprovalReverts() (gas: 596686)
+[PASS] testResolveByStrangerReverts() (gas: 626133)
+[PASS] testStrangerCannotRelease() (gas: 658932)
+[PASS] testTimeoutRefundAfterPartialRelease() (gas: 852192)
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 106.01ms (19.96ms CPU time)
+
+Ran 30 tests for test/ArbitrageExecutor.t.sol:ArbitrageExecutorTest
+[PASS] testAdapterFailureReverts() (gas: 1301864)
+[PASS] testAdminGuards() (gas: 408592)
+[PASS] testAgentKeyRotation() (gas: 1649470)
+[PASS] testAllowanceResetAfterTrade() (gas: 1542084)
+[PASS] testDailyCapAndWindowRollOff() (gas: 1888230)
+[PASS] testDailyCapBoundsEnforced() (gas: 87702)
+[PASS] testDailyCapExactBoundary() (gas: 1913600)
+[PASS] testDefaultStateRefusesEverything() (gas: 769538)
+[PASS] testHaltByStrangerReverts() (gas: 36926)
+[PASS] testHaltHistoryAppendOnlyAcrossTwoHalts() (gas: 1647998)
+[PASS] testHaltLatchSurvivesUnpause() (gas: 2111610)
+[PASS] testInsufficientBalanceRefused() (gas: 1107002)
+[PASS] testLocalTradeThroughTestAdapter() (gas: 1426576)
+[PASS] testPauseBlocksAndUnpauseReleases() (gas: 1342121)
+[PASS] testPauseStaysImmediateNoProposalNeeded() (gas: 54344)
+[PASS] testPerTradeCap() (gas: 1106029)
+[PASS] testProposalAgentCannotApprove() (gas: 340903)
+[PASS] testProposalCapChangeKeyRotationGuardianChangeViaProposals() (gas: 907641)
+[PASS] testProposalExpiryDeniesApprovalAndExecution() (gas: 481355)
+[PASS] testProposalGating_removedDirectAdminSelectorsRevert() (gas: 210841)
+[PASS] testProposalHaltLiftRequiresApproval() (gas: 2148022)
+[PASS] testProposalParamBinding() (gas: 547580)
+[PASS] testProposalRejectionIsFinal() (gas: 313629)
+[PASS] testProposalTokenAllowlistLifecycleAndSingleUse() (gas: 435262)
+[PASS] testPruneOnTradeFreesExpiredEntriesWithoutExplicitPrune() (gas: 1575059)
+[PASS] testPruneTradeWindowFreesExpiredEntriesAfterWarpAndExplicitPrune() (gas: 1843076)
+[PASS] testRemovingAdapterRefusesAgain() (gas: 1323303)
+[PASS] testSlippageRevertsAndRollsBack() (gas: 1380818)
+[PASS] testStrangerCannotExecute() (gas: 1055688)
+[PASS] testTradeExactlyAtSingleCapPasses() (gas: 1380750)
+Suite result: ok. 30 passed; 0 failed; 0 skipped; finished in 127.77ms (76.21ms CPU time)
+
+Ran 2 test suites in 211.72ms (233.78ms CPU time): 43 tests passed, 0 failed, 0 skipped (43 total tests)

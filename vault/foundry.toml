@@ -1,0 +1,12 @@
+[profile.default]
+src = "contracts"
+test = "test"
+out = "out"
+cache_path = "cache"
+libs = ["lib"]
+solc_version = "0.8.24"
+optimizer = true
+optimizer_runs = 200
+
+# Local EVM / simulation ONLY. No rpc_endpoints are defined on purpose:
+# there is nothing in this project that can talk to a live network.

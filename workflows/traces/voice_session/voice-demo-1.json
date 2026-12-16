@@ -1,0 +1,33 @@
+{
+ "workflow": "voice_session",
+ "run_id": "voice-demo-1",
+ "status": "GATED",
+ "operator_key_fingerprint": "65ab80867be3465d",
+ "operator_key_custody": "LOCAL DEMO OPERATOR KEY (sandbox stand-in \u2014 NOT the real operator's key or approval)",
+ "updated_at": "2026-10-23T22:01:03.817813+00:00",
+ "entries": [
+  {
+   "step": "config_check",
+   "type": "impl",
+   "status": "GATED",
+   "detail": "PROVIDER KEY GATE: voice config incomplete \u2014 missing env vars: LIVEKIT_URL, LIVEKIT_API_KEY, LIVEKIT_API_SECRET, LIVEAVATAR_API_KEY, HEYGEN_LIVEAVATAR_ID, DEEPGRAM_API_KEY, CARTESIA_API_KEY, OPENAI_API_KEY. These are the operator's keys to provide; no agent can substitute them.",
+   "started_at": "2026-10-23T22:01:03.775060+00:00",
+   "duration_s": 0.042
+  }
+ ],
+ "pending_request": null,
+ "next_step": 1,
+ "ctx_public": {
+  "run_id": "voice-demo-1",
+  "voice_missing": [
+   "LIVEKIT_URL",
+   "LIVEKIT_API_KEY",
+   "LIVEKIT_API_SECRET",
+   "LIVEAVATAR_API_KEY",
+   "HEYGEN_LIVEAVATAR_ID",
+   "DEEPGRAM_API_KEY",
+   "CARTESIA_API_KEY",
+   "OPENAI_API_KEY"
+  ]
+ }
+}

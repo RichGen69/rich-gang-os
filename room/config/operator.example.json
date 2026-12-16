@@ -1,0 +1,41 @@
+{
+  "_comment": "EXAMPLE operator config with LOCALLY GENERATED DEMO KEYS (seeds 7/9/21) \u2014 replace every key with real operator-pinned keys before any real use. Capabilities shown are the operator GRANTS (the ceiling); agents receive requested-intersect-granted at registration.",
+  "agents": {
+    "danny": {
+      "public_key": "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=",
+      "capabilities": {
+        "sign_tx": true,
+        "spend_usdc": true,
+        "execute_halt": true,
+        "request_halt": true,
+        "write_audit_chain": true,
+        "read_audit_chain": true,
+        "read_vault": true,
+        "render_ui": false,
+        "manage_voice_session": false,
+        "issue_refusal": true
+      }
+    },
+    "aquarius": {
+      "public_key": "CQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQk=",
+      "capabilities": {
+        "sign_tx": false,
+        "spend_usdc": false,
+        "execute_halt": false,
+        "request_halt": true,
+        "write_audit_chain": false,
+        "read_audit_chain": true,
+        "read_vault": true,
+        "render_ui": true,
+        "manage_voice_session": true,
+        "issue_refusal": true
+      }
+    }
+  },
+  "operator_public_key": "FRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRU=",
+  "approval_window_secs": 900,
+  "trigger_kinds": [
+    "halt.executed"
+  ],
+  "intent_rate_limit_per_minute": 120
+}

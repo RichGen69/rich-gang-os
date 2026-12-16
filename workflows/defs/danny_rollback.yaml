@@ -1,0 +1,12 @@
+id: danny_rollback
+title: Danny self-upgrade rollback — restore a snapshot, keep the record
+description: >
+  Restores Danny's profile from the version snapshot named in
+  config and appends the rollback to the same append-only upgrade
+  log. History is never rewritten: the upgrade and its rollback
+  both stay on record.
+steps:
+  - id: rollback
+    type: impl
+    fn: danny_rollback
+    config: { to_version: 0 }

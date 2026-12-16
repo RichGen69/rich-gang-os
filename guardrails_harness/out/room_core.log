@@ -1,0 +1,26 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running tests/core_tests.rs (target/debug/deps/core_tests-cd8547d9f38fff78)
+
+running 10 tests
+test capability_denial_refuses_before_delivery ... ok
+test heartbeat_timeout_reaps_agent_and_blocks_intents ... ok
+test halt_flow_executes_and_requires_capability ... ok
+test forged_signature_and_tampered_payload_are_rejected ... ok
+test rogue_agent_cannot_register ... ok
+test registration_issues_only_operator_granted_capabilities ... ok
+test intent_round_trip_and_target_refusal_propagate ... ok
+test shadow_chain_verifies_and_tamper_is_pinpointed ... ok
+test replay_and_stale_timestamps_are_rejected ... ok
+test state_publication_follows_trust_boundaries ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+
+     Running tests/fix_tests.rs (target/debug/deps/fix_tests-acfbee83eb7bb98f)
+
+running 3 tests
+test fix_d6_trigger_kinds_come_from_operator_declaration ... ok
+test fix_d5_declared_rate_cap_is_enforced_not_just_defined ... ok
+test fix_d4_sequential_same_batch_passes_and_replay_seq_fails ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+

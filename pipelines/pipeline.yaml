@@ -1,0 +1,65 @@
+# Rich Gang OS execution pipeline.
+# Stages run IN ORDER, for real. A stage whose prerequisites are
+# absent is reported NOT_READY with the reason — never faked as a
+# pass. A stage whose command exits non-zero FAILS the run loudly:
+# the report carries the tail of its output.
+pipeline: rich_gang_os_main
+stages:
+  - id: contracts_tests
+    title: Expansion contracts — forge build + test (AgentEscrow, ArbitrageExecutor)
+    cwd: contracts
+    env: { PATH: "$HOME/.foundry/bin:$PATH" }
+    cmd: ["bash", "-lc", "forge build && forge test"]
+    prereq_paths: ["contracts/foundry.toml", "contracts/contracts/AgentEscrow.sol"]
+    artifacts: ["contracts/out/AgentEscrow.sol/AgentEscrow.json",
+                "contracts/out/ArbitrageExecutor.sol/ArbitrageExecutor.json"]
+
+  - id: vault_tests
+    title: DannyAISweepVault — forge test (sibling build's suite)
+    cwd: vault
+    env: { PATH: "$HOME/.foundry/bin:$PATH" }
+    cmd: ["bash", "-lc", "forge test"]
+    prereq_paths: ["vault/foundry.toml", "vault/contracts/DannyAISweepVault.sol"]
+    artifacts: ["vault/out/DannyAISweepVault.sol/DannyAISweepVault.json"]
+
+  - id: room_tests
+    title: The Room (Rust) — cargo test
+    cwd: room
+    cmd: ["bash", "-lc", "cargo test --offline 2>/dev/null || cargo test"]
+    prereq_paths: ["room/Cargo.toml", "room/src/main.rs"]
+    artifacts: []
+
+  - id: room_demo
+    title: The Room — live demo against local nats-server (JetStream shadow log)
+    cwd: room
+    cmd: ["bash", "scripts/run_demo.sh"]
+    prereq_paths: ["room/scripts/run_demo.sh", "tools/nats-server/nats-server"]
+    artifacts: []
+
+  - id: voice_tests
+    title: Voice stack — python unittest suite
+    cwd: ".."
+    cmd: ["python3", "-m", "unittest", "discover", "-s", "rich_gang_os/voice/tests", "-t", "."]
+    prereq_paths: ["voice/tests"]
+    artifacts: []
+
+  - id: d8_dateparse_tests
+    title: D8 fix — crt.sh date parser tests (tools/fix_d8_dateparse)
+    cwd: tools/fix_d8_dateparse
+    cmd: ["python3", "-m", "unittest", "test_dateparse"]
+    prereq_paths: ["tools/fix_d8_dateparse/dateparse.py"]
+    artifacts: []
+
+  - id: workflow_approval_tests
+    title: Human-approval gate — RFC 8032 vectors + gate decision matrix
+    cwd: workflows
+    cmd: ["python3", "-m", "unittest", "test_approval"]
+    prereq_paths: ["workflows/approval.py", "workflows/ed25519_rfc8032.py"]
+    artifacts: []
+
+  - id: arbitrage_smoke
+    title: Arbitrage engine — one live observation cycle (public data, PAPER)
+    cwd: arbitrage
+    cmd: ["python3", "engine.py", "--cycles", "1", "--interval", "0", "--report", "smoke_report.md"]
+    prereq_paths: ["arbitrage/engine.py", "arbitrage/collectors.py"]
+    artifacts: ["arbitrage/observations.jsonl", "arbitrage/smoke_report.md"]

@@ -1,0 +1,23 @@
+{
+ "workflow": "danny_rollback",
+ "run_id": "danny-rollback-1",
+ "status": "COMPLETED",
+ "operator_key_fingerprint": "65ab80867be3465d",
+ "operator_key_custody": "LOCAL DEMO OPERATOR KEY (sandbox stand-in \u2014 NOT the real operator's key or approval)",
+ "updated_at": "2026-10-23T22:00:48.030982+00:00",
+ "entries": [
+  {
+   "step": "rollback",
+   "type": "impl",
+   "status": "DONE",
+   "detail": "profile rolled back to v0; rollback appended to log",
+   "started_at": "2026-10-23T22:00:48.022083+00:00",
+   "duration_s": 0.008
+  }
+ ],
+ "pending_request": null,
+ "next_step": 1,
+ "ctx_public": {
+  "run_id": "danny-rollback-1"
+ }
+}

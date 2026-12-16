@@ -1,0 +1,17 @@
+id: voice_session
+title: Voice session — config check, then the provider-key gate
+description: >
+  Loads the voice stack's real environment config
+  (../voice/config.py). In this environment no provider keys are
+  set, so the designed outcome is a stop at the PROVIDER KEY GATE:
+  the trace lists exactly which env vars the operator must provide.
+  No agent can pass this gate — the keys are the operator's, and
+  placeholder voice IDs in the voice tree are marked UNVERIFIED
+  configuration, not credentials.
+steps:
+  - id: config_check
+    type: impl
+    fn: voice_config_check
+  - id: session_plan
+    type: impl
+    fn: voice_session_plan

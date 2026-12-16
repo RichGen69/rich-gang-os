@@ -1,0 +1,31 @@
+test_message_shape_and_json_serializable (test_avatar_state.TestAvatarState.test_message_shape_and_json_serializable) ... ok
+test_viseme_extra_keys_preserved_and_serializable (test_avatar_state.TestAvatarState.test_viseme_extra_keys_preserved_and_serializable) ... ok
+test_webrtc_avatar_handler_registry (test_avatar_state.TestAvatarState.test_webrtc_avatar_handler_registry) ... ok
+test_bridge_with_factory_double (test_avatar_state.TestBroadcastAndBridge.test_bridge_with_factory_double) ... ok
+test_broadcast_publishes_compact_json_to_room (test_avatar_state.TestBroadcastAndBridge.test_broadcast_publishes_compact_json_to_room) ... ok
+test_env_values_are_read (test_config.TestConfig.test_env_values_are_read) ... ok
+test_invalid_tts_provider_rejected (test_config.TestConfig.test_invalid_tts_provider_rejected) ... ok
+test_missing_env_error_names_missing_var (test_config.TestConfig.test_missing_env_error_names_missing_var) ... ok
+test_missing_multiple_named (test_config.TestConfig.test_missing_multiple_named) ... ok
+test_no_default_secret (test_config.TestConfig.test_no_default_secret) ... ok
+test_require_liveavatar_names_both (test_config.TestConfig.test_require_liveavatar_names_both) ... ok
+test_fix_d7_health_goes_stale_after_window (test_health.TestHealthFreshness.test_fix_d7_health_goes_stale_after_window) ... ok
+test_fix_d7_health_not_frozen_at_startup_value (test_health.TestHealthFreshness.test_fix_d7_health_not_frozen_at_startup_value) ... ok
+test_fix_d7_refresh_updates_status (test_health.TestHealthFreshness.test_fix_d7_refresh_updates_status) ... ok
+test_probe_exception_is_recorded_not_swallowed (test_health.TestHealthFreshness.test_probe_exception_is_recorded_not_swallowed) ... ok
+test_refresh_cadence_predicate (test_health.TestHealthFreshness.test_refresh_cadence_predicate) ... ok
+test_emitter_receives_events (test_instrumentation.TestInstrumentation.test_emitter_receives_events) ... ok
+test_events_are_json_serializable_with_expected_keys (test_instrumentation.TestInstrumentation.test_events_are_json_serializable_with_expected_keys) ... ok
+test_timing_events_monotonic_non_decreasing (test_instrumentation.TestInstrumentation.test_timing_events_monotonic_non_decreasing) ... ok
+test_build_request_shape (test_orchestrator.TestOrchestrator.test_build_request_shape) ... ok
+test_create_session_with_mock_transport (test_orchestrator.TestOrchestrator.test_create_session_with_mock_transport) ... ok
+test_missing_key_names_env_var (test_orchestrator.TestOrchestrator.test_missing_key_names_env_var) ... ok
+test_barge_in_cancel_stops_chunk_stream (test_pipeline.TestPipeline.test_barge_in_cancel_stops_chunk_stream) ... ok
+test_empty_transcript_yields_nothing_and_llm_not_called (test_pipeline.TestPipeline.test_empty_transcript_yields_nothing_and_llm_not_called) ... ok
+test_ordering_and_llm_not_before_final (test_pipeline.TestPipeline.test_ordering_and_llm_not_before_final) ... ok
+test_timer_stages_emitted_in_order (test_pipeline.TestPipeline.test_timer_stages_emitted_in_order) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.016s
+
+OK

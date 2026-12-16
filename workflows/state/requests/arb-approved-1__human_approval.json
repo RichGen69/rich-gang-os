@@ -1,0 +1,22 @@
+{
+  "gate": "RICHARD_APPROVAL_REQUIRED",
+  "workflow_id": "arbitrage_execution",
+  "run_id": "arb-approved-1",
+  "gate_step": "human_approval",
+  "action": "paper_execute_arbitrage",
+  "params": {
+    "base": "BTC",
+    "buy_venue": "kucoin",
+    "sell_venue": "okx",
+    "buy_price_usd": 81237.9973,
+    "sell_price_usd": 81233.4028,
+    "size_usd": 1000.0,
+    "estimated_net_usd": -2.5565,
+    "transfer_time_min_estimate": 60,
+    "paper_only": true
+  },
+  "params_hash": "02180c2e08c1b4ebc2a4ea2c1ed304721fe3918ededdd98b414fb09f9982dd45",
+  "nonce": "45337a0814e0971c19569d6d2f248ebc",
+  "issued_at": "2026-10-23T22:12:21.065232+00:00",
+  "expires_at": "2026-10-23T22:42:21.065232+00:00"
+}

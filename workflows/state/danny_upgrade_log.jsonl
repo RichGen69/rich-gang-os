@@ -1,0 +1,2 @@
+{"at": "2026-10-23T22:00:47.860458+00:00", "run": "danny-demo-1", "param": "curiosity", "from": 0.6, "to": 0.75, "version": 1, "snapshot": "/home/hatch/workspace/rich_gang_os/workflows/state/snapshots/danny_v0.json"}
+{"at": "2026-10-23T22:00:48.029863+00:00", "run": "danny-rollback-1", "rollback_to_version": 0, "restored": {"curiosity": 0.6, "risk_appetite": 0.2, "verbosity": 0.5, "reflection_interval_min": 30, "version": 0}}

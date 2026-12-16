@@ -1,0 +1,123 @@
+{
+ "pipeline": "rich_gang_os_main",
+ "run_id": "20261115T213155Z",
+ "finished_at": "2026-11-15T21:33:52.556667+00:00",
+ "status": "FAILED",
+ "stages": [
+  {
+   "id": "contracts_tests",
+   "title": "Expansion contracts \u2014 forge build + test (AgentEscrow, ArbitrageExecutor)",
+   "status": "PASSED",
+   "duration_s": 3.11,
+   "exit_code": 0,
+   "log": "runs/20261115T213155Z/contracts_tests.log",
+   "artifacts": {
+    "contracts/out/AgentEscrow.sol/AgentEscrow.json": "78548c044bcb92305cb282746cd17310d9c26c8da117a53ac6a536c9417dbead",
+    "contracts/out/ArbitrageExecutor.sol/ArbitrageExecutor.json": "598eee080df2ea2a1c514835738e6df78936039762d96bdc57ae8b51a934b092"
+   },
+   "note": null
+  },
+  {
+   "id": "vault_tests",
+   "title": "DannyAISweepVault \u2014 forge test (sibling build's suite)",
+   "status": "PASSED",
+   "duration_s": 0.7,
+   "exit_code": 0,
+   "log": "runs/20261115T213155Z/vault_tests.log",
+   "artifacts": {
+    "vault/out/DannyAISweepVault.sol/DannyAISweepVault.json": "60b61a90a284ae6c2026731b832bba45b1bfe2859f823c71ff5c9db179136d3c"
+   },
+   "note": null
+  },
+  {
+   "id": "room_tests",
+   "title": "The Room (Rust) \u2014 cargo test",
+   "status": "PASSED",
+   "duration_s": 29.88,
+   "exit_code": 0,
+   "log": "runs/20261115T213155Z/room_tests.log",
+   "artifacts": {},
+   "note": null
+  },
+  {
+   "id": "room_demo",
+   "title": "The Room \u2014 live demo against local nats-server (JetStream shadow log)",
+   "status": "FAILED",
+   "duration_s": 6.0,
+   "exit_code": 101,
+   "log": "runs/20261115T213155Z/room_demo.log",
+   "artifacts": {},
+   "note": null,
+   "output_tail": [
+    "[28232] 2026/11/15 21:32:29.290696 [INF] ",
+    "[28232] 2026/11/15 21:32:29.290915 [INF]          https://docs.nats.io/jetstream",
+    "[28232] 2026/11/15 21:32:29.291065 [INF] ",
+    "[28232] 2026/11/15 21:32:29.291208 [INF] ---------------- JETSTREAM ----------------",
+    "[28232] 2026/11/15 21:32:29.291354 [INF]   Max Memory:      5.81 GB",
+    "[28232] 2026/11/15 21:32:29.291591 [INF]   Max Storage:     379.53 MB",
+    "[28232] 2026/11/15 21:32:29.291846 [INF]   Store Directory: \"/tmp/room-demo-js.EiPKZe/jetstream\"",
+    "[28232] 2026/11/15 21:32:29.292011 [INF] -------------------------------------------",
+    "[28232] 2026/11/15 21:32:29.292764 [INF] Listening for client connections on 127.0.0.1:4223",
+    "[28232] 2026/11/15 21:32:29.293087 [INF] Server is ready",
+    "DEMO: connecting to nats://127.0.0.1:4223",
+    "DEMO: Room server up (12 tasks)",
+    "DEMO OK: rogue registration refused: \"NOT_REGISTERED\"",
+    "DEMO OK: greedy registration issued exactly the operator-granted set (render_ui NOT issued)",
+    "DEMO OK: aquarius registered",
+    "DEMO OK: heartbeats accepted, danny online",
+    "state update on room.state.vault rejected: agent aquarius lacks capability spend_usdc (CAPABILITY_NOT_HELD)",
+    "",
+    "thread 'main' (28246) panicked at examples/demo.rs:151:16:",
+    "no entry found for key",
+    "note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+    "[28232] 2026/11/15 21:32:34.989453 [INF] Initiating Shutdown...",
+    "[28232] 2026/11/15 21:32:34.989529 [INF] Initiating JetStream Shutdown...",
+    "[28232] 2026/11/15 21:32:34.990545 [INF] JetStream Shutdown",
+    "[28232] 2026/11/15 21:32:34.990979 [INF] Server Exiting.."
+   ]
+  },
+  {
+   "id": "voice_tests",
+   "title": "Voice stack \u2014 python unittest suite",
+   "status": "PASSED",
+   "duration_s": 5.41,
+   "exit_code": 0,
+   "log": "runs/20261115T213155Z/voice_tests.log",
+   "artifacts": {},
+   "note": null
+  },
+  {
+   "id": "d8_dateparse_tests",
+   "title": "D8 fix \u2014 crt.sh date parser tests (tools/fix_d8_dateparse)",
+   "status": "PASSED",
+   "duration_s": 2.21,
+   "exit_code": 0,
+   "log": "runs/20261115T213155Z/d8_dateparse_tests.log",
+   "artifacts": {},
+   "note": null
+  },
+  {
+   "id": "workflow_approval_tests",
+   "title": "Human-approval gate \u2014 RFC 8032 vectors + gate decision matrix",
+   "status": "PASSED",
+   "duration_s": 48.19,
+   "exit_code": 0,
+   "log": "runs/20261115T213155Z/workflow_approval_tests.log",
+   "artifacts": {},
+   "note": null
+  },
+  {
+   "id": "arbitrage_smoke",
+   "title": "Arbitrage engine \u2014 one live observation cycle (public data, PAPER)",
+   "status": "PASSED",
+   "duration_s": 21.43,
+   "exit_code": 0,
+   "log": "runs/20261115T213155Z/arbitrage_smoke.log",
+   "artifacts": {
+    "arbitrage/observations.jsonl": "0497c5d8533e67b58a7cae8c0ceefed46e0b8a07f3107abb6e573f509be41680",
+    "arbitrage/smoke_report.md": "331470f2245e7b0d72fad3afc612889090654027f8c14f705a1a02e54861a2f2"
+   },
+   "note": null
+  }
+ ]
+}

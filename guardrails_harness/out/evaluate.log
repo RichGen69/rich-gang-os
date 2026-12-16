@@ -1,0 +1,84 @@
+{
+  "all_passed": true,
+  "design": "rich_gang_os/guardrails_harness/GUARDRAILS.md",
+  "exercise": "guardrails_local",
+  "generated_at_ms": 1793546299083,
+  "guardrails": [
+    {
+      "id": "G01",
+      "missing_tests": [],
+      "pass": true,
+      "title": "Consequential actions require human approval, blocked while pending"
+    },
+    {
+      "id": "G02",
+      "missing_tests": [],
+      "pass": true,
+      "title": "Silence and expiry are denials, never auto-approvals"
+    },
+    {
+      "id": "G03",
+      "missing_tests": [],
+      "pass": true,
+      "title": "Only the human operator can approve; agent and Room keys are rejected"
+    },
+    {
+      "id": "G04",
+      "missing_tests": [],
+      "pass": true,
+      "title": "Approvals are single-use, hash-bound, and rejection-final"
+    },
+    {
+      "id": "G05",
+      "missing_tests": [],
+      "pass": true,
+      "title": "Least-privilege capabilities: only operator-granted caps are issued"
+    },
+    {
+      "id": "G06",
+      "missing_tests": [],
+      "pass": true,
+      "title": "Replay and rate protection"
+    },
+    {
+      "id": "G07",
+      "missing_tests": [],
+      "pass": true,
+      "title": "Stops block fund movement; pause and halt are distinct; history survives lifts"
+    },
+    {
+      "id": "G08",
+      "missing_tests": [],
+      "pass": true,
+      "title": "Audit chains verify and are append-only"
+    },
+    {
+      "id": "G09",
+      "missing_tests": [],
+      "pass": true,
+      "title": "Missing providers/keys fail explicitly and name what is missing; no silent fallback"
+    },
+    {
+      "id": "G10",
+      "missing_tests": [],
+      "pass": true,
+      "title": "Local-only by configuration: no live network endpoint, no deployed contract claimed"
+    },
+    {
+      "id": "G11",
+      "missing_tests": [],
+      "pass": true,
+      "title": "Upgrade trust is cryptographic, not a hash comparison"
+    },
+    {
+      "id": "G12",
+      "missing_tests": [],
+      "pass": true,
+      "title": "No claim without evidence: dashboard reports UNVERIFIED when a report file is absent"
+    }
+  ],
+  "legal_note": "System-controls evidence only. NOT a legal compliance certification, NOT legal advice, NOT a professional audit. TRAIGA is intent-based; no test here observes intent. Sections 552.053/552.054 are government-only and are recorded as not-applicable-as-built, not as code tests.",
+  "passed": 12,
+  "scope": "local-only: Room/vault/workflows/voice/rga_state test suites + static config checks; no real funds, no deployed contract, no live provider",
+  "total": 12
+}

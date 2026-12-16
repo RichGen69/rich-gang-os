@@ -1,0 +1,51 @@
+[13671] 2026/10/23 22:23:49.576033 [INF] Starting nats-server
+[13671] 2026/10/23 22:23:49.577939 [INF]   Version:  2.10.22
+[13671] 2026/10/23 22:23:49.578552 [INF]   Git:      [240e9a4]
+[13671] 2026/10/23 22:23:49.578847 [INF]   Name:     NBMHV5UCTZMDJW7FVEXE7R3QI26PFMNOVKZPDCPSEU5NTVUYMAVI6EX5
+[13671] 2026/10/23 22:23:49.579272 [INF]   Node:     0UkYHWXp
+[13671] 2026/10/23 22:23:49.579878 [INF]   ID:       NBMHV5UCTZMDJW7FVEXE7R3QI26PFMNOVKZPDCPSEU5NTVUYMAVI6EX5
+[13671] 2026/10/23 22:23:49.581368 [INF] Starting JetStream
+[13671] 2026/10/23 22:23:49.583841 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[13671] 2026/10/23 22:23:49.584008 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[13671] 2026/10/23 22:23:49.584022 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[13671] 2026/10/23 22:23:49.584033 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[13671] 2026/10/23 22:23:49.584043 [INF] 
+[13671] 2026/10/23 22:23:49.584054 [INF]          https://docs.nats.io/jetstream
+[13671] 2026/10/23 22:23:49.584064 [INF] 
+[13671] 2026/10/23 22:23:49.584074 [INF] ---------------- JETSTREAM ----------------
+[13671] 2026/10/23 22:23:49.584088 [INF]   Max Memory:      5.81 GB
+[13671] 2026/10/23 22:23:49.584099 [INF]   Max Storage:     367.69 MB
+[13671] 2026/10/23 22:23:49.584110 [INF]   Store Directory: "/tmp/room-demo-js.ubbFcv/jetstream"
+[13671] 2026/10/23 22:23:49.584121 [INF] -------------------------------------------
+[13671] 2026/10/23 22:23:49.588670 [INF] Listening for client connections on 127.0.0.1:4223
+[13671] 2026/10/23 22:23:49.590698 [INF] Server is ready
+DEMO: connecting to nats://127.0.0.1:4223
+DEMO: Room server up (12 tasks)
+DEMO OK: rogue registration refused: "NOT_REGISTERED"
+DEMO OK: greedy registration issued exactly the operator-granted set (render_ui NOT issued)
+DEMO OK: aquarius registered
+DEMO OK: heartbeats accepted, danny online
+state update on room.state.vault rejected: agent aquarius lacks capability spend_usdc (CAPABILITY_NOT_HELD)
+DEMO OK: vault state is Danny's (aquarius's forged state rejected)
+DEMO OK: intent round-trip result with audit_ref 5
+DEMO OK: over-capability intent refused
+DEMO OK: forged signature rejected
+DEMO OK: first delivery succeeds, replay of the same envelope is rejected
+DEMO OK: approval request stored PENDING
+DEMO OK: execution blocked while pending
+DEMO OK: agent-signed decision rejected (requester != approver, cryptographically)
+DEMO OK: human operator approval recorded
+DEMO OK: approved action executes with the exact approved params
+DEMO OK: approval is single-use
+DEMO OK: halt executed by danny
+DEMO OK: halt.executed broadcast received
+DEMO OK: triggers filtered to declared kinds (1 trigger(s), all halt.executed; state/intent/approval events fired none)
+DEMO OK: in-memory shadow chain verifies
+DEMO OK: JetStream holds all 17 shadow events (got 17)
+DEMO OK: JetStream shadow copy verifies end-to-end
+DEMO OK: tamper at seq 2 is pinpointed at seq 2
+DEMO RESULT: PASS (22 checks, 17 shadow events, 1.4s wall clock, all local)
+[13671] 2026/10/23 22:23:53.177911 [INF] Initiating Shutdown...
+[13671] 2026/10/23 22:23:53.178690 [INF] Initiating JetStream Shutdown...
+[13671] 2026/10/23 22:23:53.189492 [INF] JetStream Shutdown
+[13671] 2026/10/23 22:23:53.189648 [INF] Server Exiting..

@@ -1,0 +1,18 @@
+pipeline rich_gang_os_main — run 20261023T222340Z
+[ RUNNING ] contracts_tests: Expansion contracts — forge build + test (AgentEscrow, ArbitrageExecutor)
+[   PASSED] contracts_tests (0.67s, exit 0)
+[ RUNNING ] vault_tests: DannyAISweepVault — forge test (sibling build's suite)
+[   PASSED] vault_tests (0.13s, exit 0)
+[ RUNNING ] room_tests: The Room (Rust) — cargo test
+[   PASSED] room_tests (8.48s, exit 0)
+[ RUNNING ] room_demo: The Room — live demo against local nats-server (JetStream shadow log)
+[   PASSED] room_demo (3.76s, exit 0)
+[ RUNNING ] voice_tests: Voice stack — python unittest suite
+[   PASSED] voice_tests (0.45s, exit 0)
+[ RUNNING ] d8_dateparse_tests: D8 fix — crt.sh date parser tests (tools/fix_d8_dateparse)
+[   PASSED] d8_dateparse_tests (0.14s, exit 0)
+[ RUNNING ] workflow_approval_tests: Human-approval gate — RFC 8032 vectors + gate decision matrix
+[   PASSED] workflow_approval_tests (7.75s, exit 0)
+[ RUNNING ] arbitrage_smoke: Arbitrage engine — one live observation cycle (public data, PAPER)
+[   PASSED] arbitrage_smoke (35.9s, exit 0)
+report: /home/hatch/workspace/rich_gang_os/pipelines/runs/20261023T222340Z/report.md

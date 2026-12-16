@@ -1,0 +1,10 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.92s
+     Running tests/killswitch_exercise.rs (target/debug/deps/killswitch_exercise-b55b9e8854c5b487)
+
+running 3 tests
+test killswitch_tier3_expired_lift_is_denied ... ok
+test killswitch_tier3_no_executor_and_refused_executor_fail_without_executed ... ok
+test killswitch_tier3_room_halt_and_lift ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+

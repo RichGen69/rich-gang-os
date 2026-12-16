@@ -1,0 +1,26 @@
+{
+  "artifact": "human-approval/v1",
+  "gate": "RICHARD_APPROVAL_REQUIRED",
+  "workflow_id": "vault_sweep",
+  "run_id": "vault-demo-1",
+  "gate_step": "approve_deployment",
+  "action": "deploy_contracts_local_anvil",
+  "params": {
+    "network": "anvil-local-chain-31337",
+    "contracts": [
+      "MockERC20",
+      "DannyAISweepVault"
+    ],
+    "token_bytecode_sha256": "f1e85424ee95b4bb",
+    "vault_bytecode_sha256": "27f93dfe55c9eb86",
+    "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "real_funds": false
+  },
+  "params_hash": "65e97ce88e8712c4e81223121b74c8a34c94e90b13e2ba0ab0484bb9c0a5d645",
+  "nonce": "5ab6fc34222e0d586920dc9d1bbfa8e3",
+  "issued_at": "2026-10-23T22:22:44.091335+00:00",
+  "expires_at": "2026-10-23T22:52:44.091335+00:00",
+  "approved_by_fingerprint": "65ab80867be3465d",
+  "approved_at": "2026-10-23T22:22:47.696397+00:00",
+  "signature_b64": "oU1lbvyufs0MtvvcngzSTvZH9cbW2v5FE6m+jAj9865ptIgmY1OAg6KBqEATCe200AAfC8iGRPJYf+k7X/xPBw=="
+}
