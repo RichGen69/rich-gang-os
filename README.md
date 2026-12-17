@@ -1,5 +1,15 @@
 # Rich Gang OS — standalone build from the 2026-10-23 paste
 
+> **FOR SALE — $10,000 cash flat each, no earnout.** The Rich Gang OS
+> tree is for sale (https://vertosmarket.com/project/cmxk0hve80av27rl6jg9dl12b),
+> and the Solana programs in this tree are listed separately
+> (https://vertosmarket.com/project/cmxk0jt3h0avh7rl631o5gab1).
+> What transfers: IP/copyright assignment and repository transfer.
+> Public viewing is not a license: no open-source license, no rights to
+> use, copy, or commercialise granted by viewing. Contracts are
+> unaudited and undeployed — full disclosures in each listing.
+> Contact: 33richchosen@gmail.com
+
 **What this is.** Richard pasted a NATS JetStream architecture (Danny Rust
 daemon + "The Room" Rust control plane + Aquarius voice stack), a subject
 schema, a *truncated* Rust Room snippet, Python voice code, three mutually
