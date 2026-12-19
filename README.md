@@ -10,6 +10,8 @@
 > unaudited and undeployed — full disclosures in each listing.
 > Contact: 33richchosen@gmail.com
 
+Live demo — JEET WICK: https://muse.ai/s/jeet-wick-demo-xnv6xkstuxdjd1/kiRb6hHNRP7lMxIKRUdgkMvN2SY5jv4mPN8aIQK5wCA · RICH GANG: THE ROOM (18+): https://muse.ai/s/rich-gang-the-room-demo-kb6xhudxrxauxyxo/A9lFQj69_DMkAHQ6RWVci3zGCsFVhYMtJkUqEX_5YuU
+
 **What this is.** Richard pasted a NATS JetStream architecture (Danny Rust
 daemon + "The Room" Rust control plane + Aquarius voice stack), a subject
 schema, a *truncated* Rust Room snippet, Python voice code, three mutually
