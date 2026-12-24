@@ -150,5 +150,74 @@ class TestApprovalGate(unittest.TestCase):
         self.assertTrue(self._verify(art2)[0])
 
 
+
+class TestApprovalRound2(unittest.TestCase):
+    """Round-2: atomic nonce consumption, ttl/params validation."""
+
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.TemporaryDirectory()
+        self.store_path = Path(self.tmp.name) / "used_nonces.json"
+        self.sk = bytes(range(32))
+        self.pk = ed.publickey(self.sk)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _request(self, **kw):
+        return build_request(workflow_id="wf", run_id="r1",
+                             gate_step="gate", action="pay",
+                             params={"amount": 5}, **kw)
+
+    def test_ttl_out_of_range_refused(self):
+        for bad in (0, -5, 10_000, 1.5, True):
+            with self.assertRaises(ValueError):
+                self._request(ttl_minutes=bad)
+
+    def test_params_int_key_ambiguity_refused(self):
+        # {1: "a"} and {"1": "a"} hash identically under json.dumps;
+        # an approval must never bind to ambiguous params.
+        with self.assertRaises(ValueError):
+            params_hash("pay", {1: "a"})
+        with self.assertRaises(ValueError):
+            params_hash("pay", {"amount": float("nan")})
+
+    def test_concurrent_stores_cannot_both_consume(self):
+        # Two NonceStore instances (two processes in production)
+        # verifying the same artifact: exactly one may pass.
+        req = self._request()
+        artifact = sign_request(req, self.sk, self.pk)
+        store_a = NonceStore(self.store_path)
+        store_b = NonceStore(self.store_path)
+        ok_a, _ = verify_artifact(artifact, req, self.pk, store_a)
+        ok_b, reason_b = verify_artifact(artifact, req, self.pk, store_b)
+        self.assertTrue(ok_a)
+        self.assertFalse(ok_b)
+        self.assertIn("nonce", reason_b)
+
+    def test_legacy_list_nonce_store_still_read(self):
+        self.store_path.write_text(json.dumps(["deadbeef"]))
+        store = NonceStore(self.store_path)
+        self.assertTrue(store.is_used("deadbeef"))
+        self.assertFalse(store.consume("deadbeef"))
+        self.assertTrue(store.consume("cafe",
+                                      expires_at="2999-01-01T00:00:00+00:00"))
+
+    def test_expired_nonces_pruned_not_grown_forever(self):
+        store = NonceStore(self.store_path)
+        self.assertTrue(store.consume(
+            "old", expires_at="2020-01-01T00:00:00+00:00"))
+        self.assertTrue(store.consume(
+            "new", expires_at="2999-01-01T00:00:00+00:00"))
+        data = json.loads(self.store_path.read_text())
+        self.assertNotIn("old", data)
+        self.assertIn("new", data)
+
+    def test_malformed_nonce_store_raises_clearly(self):
+        self.store_path.write_text("{not json")
+        with self.assertRaises(ValueError):
+            NonceStore(self.store_path)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

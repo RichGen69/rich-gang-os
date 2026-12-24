@@ -30,10 +30,29 @@ HERE = Path(__file__).resolve().parent
 OS_ROOT = HERE.parent
 
 
+DEFAULT_STAGE_TIMEOUT_S = 3600
+MAX_STAGE_TIMEOUT_S = 86_400
+
+
 def sha256_of(path: Path) -> str:
+    # Streamed: artifacts can be large; never load one whole.
     h = hashlib.sha256()
-    h.update(path.read_bytes())
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
     return h.hexdigest()
+
+
+def stage_timeout_s(stage: dict) -> float:
+    """Per-stage timeout, validated. A hung stage must fail the run,
+    not wedge the pipeline forever."""
+    raw = stage.get("timeout_s", DEFAULT_STAGE_TIMEOUT_S)
+    if isinstance(raw, bool) or not isinstance(raw, (int, float)) \
+            or not 0 < raw <= MAX_STAGE_TIMEOUT_S:
+        raise ValueError(
+            f"stage {stage.get('id')!r} timeout_s must be "
+            f"1..{MAX_STAGE_TIMEOUT_S}; got {raw!r}")
+    return float(raw)
 
 
 def main() -> int:
@@ -42,7 +61,15 @@ def main() -> int:
     args = ap.parse_args()
 
     cfg = yaml.safe_load(Path(args.config).read_text())
-    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    if not isinstance(cfg, dict) or not isinstance(cfg.get("stages"), list) \
+            or "pipeline" not in cfg:
+        print("pipeline config must be a mapping with 'pipeline' and "
+              "'stages' list", file=sys.stderr)
+        return 2
+    # Microsecond + pid: two runs in the same second must not share
+    # (and overwrite) one run directory.
+    run_id = (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+              + f"-{os.getpid()}")
     run_dir = HERE / "runs" / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
 
@@ -75,12 +102,29 @@ def main() -> int:
 
         print(f"[ RUNNING ] {sid}: {stage['title']}", flush=True)
         t0 = time.monotonic()
+        try:
+            timeout_s = stage_timeout_s(stage)
+        except ValueError as exc:
+            entry["status"] = "FAILED"
+            entry["note"] = str(exc)
+            run_failed = True
+            results.append(entry)
+            continue
+        timed_out = False
         with log_path.open("w") as log:
-            proc = subprocess.run(stage["cmd"], cwd=cwd, env=env,
-                                  stdout=log, stderr=subprocess.STDOUT)
+            try:
+                proc = subprocess.run(stage["cmd"], cwd=cwd, env=env,
+                                      stdout=log, stderr=subprocess.STDOUT,
+                                      timeout=timeout_s)
+                returncode = proc.returncode
+            except subprocess.TimeoutExpired:
+                timed_out = True
+                returncode = None
         entry["duration_s"] = round(time.monotonic() - t0, 2)
-        entry["exit_code"] = proc.returncode
-        entry["status"] = "PASSED" if proc.returncode == 0 else "FAILED"
+        entry["exit_code"] = returncode
+        entry["status"] = "PASSED" if returncode == 0 else "FAILED"
+        if timed_out:
+            entry["note"] = f"stage timed out after {timeout_s:g}s and was killed"
 
         for rel in stage.get("artifacts", []):
             p = OS_ROOT / rel
@@ -89,7 +133,7 @@ def main() -> int:
 
         print(f"[{entry['status']:>9}] {sid} "
               f"({entry['duration_s']}s, exit {proc.returncode})", flush=True)
-        if proc.returncode != 0:
+        if returncode != 0:
             run_failed = True
             tail = log_path.read_text(errors="replace").splitlines()[-25:]
             entry["output_tail"] = tail

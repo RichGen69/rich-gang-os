@@ -19,6 +19,7 @@ unreachable in the run report, not silently dropped.
 """
 from __future__ import annotations
 
+import math
 import time
 from typing import Callable
 
@@ -36,23 +37,45 @@ def _get(url: str) -> dict:
     return r.json()
 
 
+def _valid_price(value, field: str) -> float:
+    """A quote price must be a finite positive number. NaN/inf/
+    zero/negative/crossed books from a broken venue payload must
+    become a structured error, never a fake arbitrage signal."""
+    price = float(value)
+    if not math.isfinite(price) or price <= 0:
+        raise ValueError(f"invalid {field} price from venue: {value!r}")
+    return price
+
+
+def _check_base(base: str) -> str:
+    if base not in BASES:
+        raise ValueError(f"unsupported base {base!r}; expected one of {BASES}")
+    return base
+
+
 def _quote(venue: str, base: str, quote_ccy: str, bid: float, ask: float) -> dict:
+    bid = _valid_price(bid, "bid")
+    ask = _valid_price(ask, "ask")
+    if ask < bid:
+        raise ValueError(f"crossed book from {venue}: bid {bid} > ask {ask}")
     return {
         "venue": venue,
         "base": base,
         "quote_ccy": quote_ccy,
-        "bid": float(bid),
-        "ask": float(ask),
+        "bid": bid,
+        "ask": ask,
         "observed_at": time.time(),
     }
 
 
 def coinbase(base: str) -> dict:
+    _check_base(base)
     d = _get(f"https://api.exchange.coinbase.com/products/{base}-USD/ticker")
     return _quote("coinbase", base, "USD", d["bid"], d["ask"])
 
 
 def kraken(base: str) -> dict:
+    _check_base(base)
     pair = {"BTC": "XBTUSD", "ETH": "ETHUSD", "SOL": "SOLUSD"}[base]
     d = _get(f"https://api.kraken.com/0/public/Ticker?pair={pair}")
     if d.get("error"):
@@ -68,15 +91,21 @@ def kraken_usdt_usd() -> float:
     if d.get("error"):
         raise RuntimeError(f"kraken error: {d['error']}")
     book = next(iter(d["result"].values()))
-    return (float(book["b"][0]) + float(book["a"][0])) / 2.0
+    bid = _valid_price(book["b"][0], "bid")
+    ask = _valid_price(book["a"][0], "ask")
+    if ask < bid:
+        raise ValueError(f"crossed USDT/USD book: bid {bid} > ask {ask}")
+    return (bid + ask) / 2.0
 
 
 def binance_us(base: str) -> dict:
+    _check_base(base)
     d = _get(f"https://api.binance.us/api/v3/ticker/bookTicker?symbol={base}USDT")
     return _quote("binance_us", base, "USDT", d["bidPrice"], d["askPrice"])
 
 
 def kucoin(base: str) -> dict:
+    _check_base(base)
     d = _get(f"https://api.kucoin.com/api/v1/market/orderbook/level1?symbol={base}-USDT")
     if d.get("code") != "200000":
         raise RuntimeError(f"kucoin error: {d}")
@@ -84,6 +113,7 @@ def kucoin(base: str) -> dict:
 
 
 def okx(base: str) -> dict:
+    _check_base(base)
     d = _get(f"https://www.okx.com/api/v5/market/ticker?instId={base}-USDT")
     if d.get("code") != "0" or not d.get("data"):
         raise RuntimeError(f"okx error: {d}")
@@ -92,6 +122,7 @@ def okx(base: str) -> dict:
 
 
 def gemini(base: str) -> dict:
+    _check_base(base)
     d = _get(f"https://api.gemini.com/v1/pubticker/{base.lower()}usd")
     return _quote("gemini", base, "USD", d["bid"], d["ask"])
 

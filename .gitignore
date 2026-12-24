@@ -43,3 +43,6 @@ Saved/
 *.apk
 *.aab
 .DS_Store
+
+# runtime lock files (ledger / nonce store)
+*.json.lock

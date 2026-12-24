@@ -468,5 +468,98 @@ class TestOperatorCycle(unittest.TestCase):
             self.assertNotIn("signature_b64", request)
 
 
+# ---------------------------------------------------------------- round 2
+
+class TestLedgerRound2(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.path = Path(self.tmp.name) / "ledger.json"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_exact_duplicate_refused_no_double_pay(self):
+        ledger = ProfitLedger(self.path)
+        ledger.record(_event())
+        with self.assertRaises(LedgerValidationError):
+            ledger.record(_event())
+        self.assertEqual(len(ProfitLedger(self.path)), 1)
+
+    def test_two_instances_chain_onto_each_other(self):
+        # Interleaved instances must not overwrite each other
+        # (last-writer-wins would lose an event / fork the chain).
+        a = ProfitLedger(self.path)
+        b = ProfitLedger(self.path)
+        a.record(_event(source="from-a"))
+        b.record(_event(source="from-b"))
+        reloaded = ProfitLedger(self.path)
+        self.assertEqual(len(reloaded), 2)
+        self.assertEqual([e["source"] for e in reloaded.events],
+                         ["from-a", "from-b"])
+
+    def test_future_dated_event_refused(self):
+        future = datetime.now(timezone.utc) + timedelta(days=30)
+        with self.assertRaises(LedgerValidationError):
+            ProfitLedger(self.path).record(
+                _event(event_time=future))
+        self.assertFalse(self.path.exists())
+
+    def test_recomputed_hash_chain_still_schema_checked(self):
+        # Hash chain is tamper-evidence, not authenticity: an
+        # attacker who recomputes hashes must still fail schema.
+        import hashlib as _hl
+        ledger = ProfitLedger(self.path)
+        ledger.record(_event())
+        data = json.loads(self.path.read_text())
+        ev = data["events"][0]
+        ev["proceeds_minor"] = -5
+        body = {k: v for k, v in ev.items() if k != "hash"}
+        ev["hash"] = _hl.sha256(json.dumps(
+            body, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()
+        self.path.write_text(json.dumps(data))
+        with self.assertRaises(LedgerValidationError):
+            ProfitLedger(self.path)
+
+    def test_absurd_magnitude_refused(self):
+        with self.assertRaises(LedgerValidationError):
+            ProfitLedger(self.path).record(_event(net_proceeds=2**200))
+
+
+class TestOperatorRound2(unittest.TestCase):
+    def test_check_site_refuses_file_scheme(self):
+        result = check_site("file:///etc/passwd")
+        self.assertFalse(result["reachable"])
+        self.assertIn("refused non-http", result["error"])
+
+    def test_check_site_refuses_bad_timeout(self):
+        result = check_site("https://example.invalid", timeout=0)
+        self.assertFalse(result["reachable"])
+        self.assertIn("timeout", result["error"])
+
+    def test_pre_deployment_event_never_earns_first_hour_rate(self):
+        engine = PayoutEngine(deployed_at=DEPLOYED_AT)
+        # First-hour profit locks the 3% tier...
+        first = dict(_event(event_time=DEPLOYED_AT + timedelta(minutes=5)),
+                     id=0)
+        self.assertEqual(engine.compute(first)["tier_bps"], 300)
+        # ...but profit timestamped BEFORE deployment, recorded
+        # late, stays at the 2% base rate.
+        late = dict(_event(event_time=DEPLOYED_AT - timedelta(days=1)),
+                    id=1)
+        result = engine.compute(late)
+        self.assertEqual(result["tier_bps"], 200)
+        self.assertEqual(result["agent_share_minor"],
+                         result["net_profit_minor"] * 200 // 10000)
+
+    def test_naive_now_refused_by_window(self):
+        with self.assertRaises(ValueError):
+            OperatingWindow().is_on_duty(datetime(2026, 11, 15, 10, 0))
+
+    def test_fractional_duration_refused(self):
+        with self.assertRaises(ValueError):
+            OperatingWindow(duration_hours=10.5)
+
+
 if __name__ == "__main__":
     unittest.main()

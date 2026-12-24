@@ -43,6 +43,7 @@ import json
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
@@ -85,6 +86,10 @@ def _strip_tags(html: str) -> str:
     return re.sub(r"\s+", " ", text)
 
 
+MAX_PAGE_BYTES = 2_000_000
+MAX_CLAIMED_FIGURES = 200
+
+
 def extract_claimed_figures(html: str) -> list[dict]:
     """Pull the numbers a page displays near claim keywords. Each is
     returned labelled UNVERIFIED DEMO: the page's own claim, not a
@@ -115,12 +120,15 @@ def extract_claimed_figures(html: str) -> list[dict]:
             "status": "UNVERIFIED DEMO",
         })
     # De-duplicate by (label, value), keep first occurrence order.
+    # Capped: a hostile page must not grow the report without bound.
     seen, unique = set(), []
-    for fig in figures:
+    for fig in figures[:MAX_CLAIMED_FIGURES * 4]:
         key = (fig["label"].lower(), fig["value"])
         if key not in seen:
             seen.add(key)
             unique.append(fig)
+            if len(unique) >= MAX_CLAIMED_FIGURES:
+                break
     return unique
 
 
@@ -129,11 +137,32 @@ def check_site(url: str, timeout: int = 15) -> dict:
     status, and the page's own claimed figures (UNVERIFIED DEMO).
     Never connects a wallet, clicks, or submits anything."""
     checked_at = datetime.now(timezone.utc).isoformat()
+    # http/https only: urllib would otherwise happily open file://
+    # and other schemes, turning a health check into a local read.
+    scheme = urllib.parse.urlparse(url).scheme.lower()
+    if scheme not in ("http", "https"):
+        return {
+            "url": url, "reachable": False, "http_status": None,
+            "final_url": url, "checked_at": checked_at,
+            "claimed_figures": [],
+            "error": f"refused non-http(s) URL scheme: {scheme or '(none)'}",
+        }
+    if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) \
+            or not 0 < timeout <= 120:
+        return {
+            "url": url, "reachable": False, "http_status": None,
+            "final_url": url, "checked_at": checked_at,
+            "claimed_figures": [],
+            "error": f"refused out-of-range timeout: {timeout!r}",
+        }
     request = urllib.request.Request(
         url, headers={"User-Agent": "RichGenOperator/1.0 (read-only health check)"})
     try:
         with urllib.request.urlopen(request, timeout=timeout) as resp:
-            html = resp.read().decode("utf-8", errors="replace")
+            # Bounded read: a hostile/broken endpoint streaming
+            # gigabytes must not OOM the operator.
+            html = resp.read(MAX_PAGE_BYTES + 1).decode(
+                "utf-8", errors="replace")
             return {
                 "url": url,
                 "reachable": True,
@@ -189,6 +218,8 @@ class PayoutEngine:
         profit; never pays on a loss."""
         net = net_profit_minor(event)
         event_time = datetime.fromisoformat(event["event_time"])
+        if event_time.tzinfo is None:
+            raise ValueError("event_time must carry a timezone offset")
         if not event["converted"]:
             return self._result(event, net, self.tier_bps, 0,
                                 "EXCLUDED_UNCONVERTED")
@@ -197,8 +228,15 @@ class PayoutEngine:
                                 "LOSS_NO_PAYOUT")
         if not self.tier_locked_3pct and self._in_first_hour(event_time):
             self.tier_locked_3pct = True
-        agent_share = net * self.tier_bps // 10000
-        return self._result(event, net, self.tier_bps, agent_share,
+        # The locked 3% tier applies to profit earned at/after
+        # deployment. A pre-deployment-timestamped event recorded
+        # late (after the lock) must not retroactively earn the
+        # first-hour rate on profit that predates the vault.
+        bps = self.tier_bps
+        if self.deployed_at is not None and event_time < self.deployed_at:
+            bps = BASE_BPS
+        agent_share = net * bps // 10000
+        return self._result(event, net, bps, agent_share,
                             "SETTLED_CONVERTED")
 
     @staticmethod
@@ -254,10 +292,12 @@ class StakingTracker:
 
     def record_stake(self, *, staker: str, asset: str, amount_minor: int,
                      event_time: str) -> dict:
-        if not isinstance(staker, str) or not staker.strip():
-            raise ValueError("staker must be a non-empty string")
-        if not isinstance(asset, str) or not asset.strip():
-            raise ValueError("asset must be a non-empty string")
+        if not isinstance(staker, str) or not staker.strip() \
+                or len(staker) > 256:
+            raise ValueError("staker must be a non-empty string <=256 chars")
+        if not isinstance(asset, str) or not asset.strip() \
+                or len(asset) > 64:
+            raise ValueError("asset must be a non-empty string <=64 chars")
         if isinstance(amount_minor, bool) or not isinstance(amount_minor, int) \
                 or amount_minor < 0:
             raise ValueError("amount_minor must be a non-negative integer")
@@ -295,7 +335,10 @@ class OperatingWindow:
     def __init__(self, start: time = DEFAULT_START,
                  duration_hours: int = DEFAULT_DURATION_HOURS,
                  tz_name: str = DEFAULT_TZ):
-        if duration_hours < MIN_WORK_HOURS or duration_hours > MAX_WORK_HOURS:
+        if isinstance(duration_hours, bool) \
+                or not isinstance(duration_hours, int) \
+                or duration_hours < MIN_WORK_HOURS \
+                or duration_hours > MAX_WORK_HOURS:
             raise ValueError(
                 f"duration_hours must be {MIN_WORK_HOURS}–{MAX_WORK_HOURS} "
                 f"(locked deal); got {duration_hours}")
@@ -305,7 +348,12 @@ class OperatingWindow:
         self.tz_name = tz_name
 
     def is_on_duty(self, now: datetime | None = None) -> bool:
-        now = (now or datetime.now(timezone.utc)).astimezone(self.tz)
+        now = now or datetime.now(timezone.utc)
+        if now.tzinfo is None:
+            # astimezone() on a naive value silently assumes the
+            # host's local zone; refuse instead of guessing.
+            raise ValueError("now must be timezone-aware")
+        now = now.astimezone(self.tz)
         # Most recent window start at or before now.
         start_today = datetime.combine(now.date(), self.start, tzinfo=self.tz)
         window_start = start_today if now >= start_today else (
@@ -336,6 +384,8 @@ class RichGenOperator:
 
     def run_cycle(self, now: datetime | None = None) -> dict:
         now = now or datetime.now(timezone.utc)
+        if now.tzinfo is None:
+            raise ValueError("now must be timezone-aware")
         duty = self.window.status(now)
         sites = [check_site(DEPLOYPAD_URL), check_site(REPLIT_URL)]
         payouts = self.engine.compute_all(self.ledger.events)

@@ -31,13 +31,34 @@ chain and raises on any break.
 """
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import json
-from datetime import datetime, timezone
+import os
+import tempfile
+from contextlib import contextmanager
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 LEDGER_VERSION = 1
 GENESIS_HASH = "0" * 64
+
+# Bounds (round-2 audit): a ledger event is money evidence, not a
+# blob store. Caps keep a corrupt/hostile file from exhausting
+# memory and keep absurd magnitudes out of the payout math.
+MAX_LEDGER_BYTES = 64_000_000
+MAX_MINOR_UNITS = 2**127
+MAX_FIELD_CHARS = 1024
+# Settled profit cannot be timestamped in the future (clock-skew
+# allowance only). A future-dated event could otherwise lock the
+# 3% first-hour tier before any real profit exists.
+MAX_FUTURE_SKEW = timedelta(days=1)
+
+_EVENT_FIELDS = {
+    "source", "asset", "proceeds_minor", "cost_basis_minor",
+    "direct_costs_minor", "converted", "conversion_evidence",
+    "event_time", "id", "recorded_at", "prev_hash", "hash",
+}
 
 
 class LedgerValidationError(ValueError):
@@ -58,6 +79,9 @@ def _require_str(event: dict, field: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise LedgerValidationError(
             f"event field '{field}' must be a non-empty string")
+    if len(value) > MAX_FIELD_CHARS:
+        raise LedgerValidationError(
+            f"event field '{field}' exceeds {MAX_FIELD_CHARS} chars")
     return value.strip()
 
 
@@ -67,6 +91,9 @@ def _require_nonneg_int(event: dict, field: str) -> int:
         raise LedgerValidationError(
             f"event field '{field}' must be a non-negative integer "
             f"(minor units); got {value!r}")
+    if value > MAX_MINOR_UNITS:
+        raise LedgerValidationError(
+            f"event field '{field}' exceeds sane minor-unit bound")
     return value
 
 
@@ -136,8 +163,15 @@ class ProfitLedger:
 
     def _load_from_disk(self) -> list[dict]:
         try:
+            if self.path.stat().st_size > MAX_LEDGER_BYTES:
+                raise LedgerValidationError(
+                    f"ledger file exceeds {MAX_LEDGER_BYTES} bytes")
             data = json.loads(self.path.read_text())
-        except (json.JSONDecodeError, OSError) as exc:
+        except LedgerValidationError:
+            raise
+        except (ValueError, OSError) as exc:
+            # ValueError covers JSONDecodeError and Python's int
+            # digit-limit rejection of absurd magnitudes.
             raise LedgerValidationError(f"ledger file unreadable: {exc}")
         if not isinstance(data, dict) or data.get("version") != LEDGER_VERSION:
             raise LedgerValidationError(
@@ -158,28 +192,118 @@ class ProfitLedger:
             if event.get("hash") != _event_hash(event):
                 raise LedgerValidationError(
                     f"hash chain broken at event {index}: hash mismatch")
+            # The hash chain is tamper-evidence, not authenticity:
+            # anyone can recompute hashes. Re-validate the schema
+            # so a hand-crafted chain cannot smuggle negative
+            # amounts, naive times, or converted-without-evidence
+            # events into the payout engine.
+            if set(event) != _EVENT_FIELDS:
+                raise LedgerValidationError(
+                    f"event {index} has unexpected fields: "
+                    f"{sorted(set(event) ^ _EVENT_FIELDS)}")
+            normalized = validate_event(event)
+            for field, value in normalized.items():
+                if event[field] != value:
+                    raise LedgerValidationError(
+                        f"event {index} field '{field}' is not in "
+                        f"normalized form")
+            try:
+                recorded_at = datetime.fromisoformat(event["recorded_at"])
+            except (TypeError, ValueError):
+                raise LedgerValidationError(
+                    f"event {index} recorded_at is not ISO-8601")
+            if recorded_at.tzinfo is None:
+                raise LedgerValidationError(
+                    f"event {index} recorded_at must carry a timezone")
+            event_time = datetime.fromisoformat(event["event_time"])
+            if event_time > recorded_at + MAX_FUTURE_SKEW:
+                raise LedgerValidationError(
+                    f"event {index} is timestamped after it was "
+                    f"recorded (future-dated settled profit)")
             prev = event["hash"]
         return events
 
-    def _save(self) -> None:
+    @contextmanager
+    def _locked(self):
+        """Exclusive inter-process lock beside the ledger file, so
+        two operator processes cannot fork the hash chain or lose
+        each other's events (last-writer-wins)."""
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(
-            json.dumps({"version": LEDGER_VERSION, "events": self._events},
-                       indent=1))
+        lock_path = self.path.with_suffix(self.path.suffix + ".lock")
+        with open(lock_path, "a+") as lock_fh:
+            fcntl.flock(lock_fh, fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(lock_fh, fcntl.LOCK_UN)
+
+    def _save(self) -> None:
+        """Atomic replace: a crash mid-write must not truncate the
+        only copy of the ledger. Write temp in same dir, fsync,
+        os.replace, fsync dir."""
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        payload = json.dumps(
+            {"version": LEDGER_VERSION, "events": self._events}, indent=1)
+        fd, tmp = tempfile.mkstemp(
+            dir=self.path.parent, prefix=self.path.name + ".", suffix=".tmp")
+        try:
+            with os.fdopen(fd, "w") as fh:
+                fh.write(payload)
+                fh.flush()
+                os.fsync(fh.fileno())
+            os.replace(tmp, self.path)
+        except BaseException:
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+            raise
+        dir_fd = os.open(self.path.parent, os.O_RDONLY)
+        try:
+            os.fsync(dir_fd)
+        finally:
+            os.close(dir_fd)
 
     def record(self, event: dict) -> dict:
         """Validate and append one settled-profit event. Returns the
-        recorded event (with id, recorded_at, prev_hash, hash)."""
+        recorded event (with id, recorded_at, prev_hash, hash).
+
+        Under the file lock the on-disk state is reloaded first, so
+        a second ProfitLedger instance/process recording in between
+        is chained onto, never overwritten. On save failure the
+        in-memory append is rolled back (no phantom chain head)."""
         normalized = validate_event(event)
-        recorded = dict(normalized)
-        recorded["id"] = len(self._events)
-        recorded["recorded_at"] = datetime.now(timezone.utc).isoformat()
-        recorded["prev_hash"] = (
-            self._events[-1]["hash"] if self._events else GENESIS_HASH)
-        recorded["hash"] = _event_hash(recorded)
-        self._events.append(recorded)
-        self._save()
-        return recorded
+        now = datetime.now(timezone.utc)
+        if datetime.fromisoformat(normalized["event_time"]) \
+                > now + MAX_FUTURE_SKEW:
+            raise LedgerValidationError(
+                "event_time is in the future; settled profit cannot "
+                "be timestamped ahead of recording")
+        with self._locked():
+            if self.path.exists():
+                self._events = self._load_from_disk()
+            # Exact-duplicate guard: recording the identical settled
+            # event twice (same source/asset/amounts/evidence/time)
+            # would pay the split twice on one profit.
+            for existing in self._events:
+                if all(existing[k] == v for k, v in normalized.items()):
+                    raise LedgerValidationError(
+                        "exact duplicate of event "
+                        f"{existing['id']}; refusing to double-record "
+                        "one settled profit")
+            recorded = dict(normalized)
+            recorded["id"] = len(self._events)
+            recorded["recorded_at"] = now.isoformat()
+            recorded["prev_hash"] = (
+                self._events[-1]["hash"] if self._events else GENESIS_HASH)
+            recorded["hash"] = _event_hash(recorded)
+            self._events.append(recorded)
+            try:
+                self._save()
+            except BaseException:
+                self._events.pop()
+                raise
+            return recorded
 
     @property
     def events(self) -> list[dict]:
