@@ -3,18 +3,24 @@
 Deploy of `richgen_staking` and `richgen_payout` to Solana **DEVNET** only.
 Test tokens only. Nothing here touches mainnet. Nothing here is real money.
 
-## Keypairs in this directory — DEVNET-ONLY, disposable
+## Keypairs — REMOVED 2026-12-24 (were DEVNET-ONLY, disposable)
 
-- `devnet-payer-devnet-only.json` — the deploy payer.
+The rehearsal is done, so per the original instruction on this page
+("delete them when the rehearsal is done") the two keypair files were
+removed from the repository HEAD on 2026-12-24:
+
+- `devnet-payer-devnet-only.json` — was the deploy payer.
   Public key: `7u1Tgj4WrVJv1uGWDj4t3uzpzbQr5jgXX4CGiYZVwF5k`
-- `devnet-payer-2-devnet-only.json` — spare fresh address tried for the faucet
-  (rate limit is per-IP, so it did not help).
+- `devnet-payer-2-devnet-only.json` — was the spare faucet address.
   Public key: `EaEXrsbrx1hZYgDyFreANwCjkTGSoxSQbHcPDB3jNn8q`
 
-These files contain private key material. They are devnet-only test keys,
-never to be reused for mainnet, and never to hold real funds. Delete them
-when the rehearsal is done. No seed phrase is recorded anywhere in this
-repository.
+Honest limit: removal from HEAD does not erase git history, so treat
+both keys as permanently public. They were devnet-only test keys;
+never reuse them for mainnet or real funds, on any network, ever.
+`.gitignore` now blocks `*payer*.json` / `devnet-payer*.json`, and
+`tools/credential_guard.py` (with tests) guards tracked files against
+key material coming back. No seed phrase is recorded anywhere in
+this repository.
 
 ## What must never happen here
 

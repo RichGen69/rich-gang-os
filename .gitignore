@@ -2,6 +2,8 @@ rga_state/
 solana_anchor_devnet/build_test*/
 solana_anchor_devnet/toolchain_*/
 *keypair*.json
+*payer*.json
+devnet-payer*.json
 .anchor/
 test-ledger/
 *.db
